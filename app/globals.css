@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/* macOS Wallpaper — animated mesh gradient */
+.wallpaper {
+  background:
+    radial-gradient(ellipse at 15% 60%, rgba(99, 102, 241, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(217, 70, 239, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 85%, rgba(251, 146, 60, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 35% 10%, rgba(56, 189, 248, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 45%, rgba(34, 197, 94, 0.2) 0%, transparent 40%),
+    linear-gradient(145deg, #0f0c29 0%, #1a1060 35%, #0f3460 70%, #16213e 100%);
+  background-size: 200% 200%;
+  animation: wallpaperShift 20s ease infinite;
+}
+
+@keyframes wallpaperShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Frosted glass */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-dark {
+  background: rgba(30, 30, 30, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-window {
+  background: rgba(240, 240, 245, 0.88);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+}
+
+/* macOS traffic light buttons */
+.traffic-light-close   { background: #ff5f57; }
+.traffic-light-min     { background: #febc2e; }
+.traffic-light-max     { background: #28c840; }
+
+.traffic-light-close:hover   { background: #ff3b2f; }
+.traffic-light-min:hover     { background: #e6a116; }
+.traffic-light-max:hover     { background: #14a82e; }
+
+/* Dock magnification */
+.dock-item {
+  transition: transform 0.15s ease, margin 0.15s ease;
+}
+
+/* Scrollbar macOS style */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.35); }
+
+/* Desktop icon selection */
+.desktop-icon {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desktop-icon:active .icon-label {
+  background: rgba(0, 102, 255, 0.8);
+  border-radius: 4px;
 }
